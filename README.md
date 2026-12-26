@@ -54,7 +54,7 @@ lists:
 
 ```
 npm pack wordlist-english@1.2.1 && tar -xzf wordlist-english-1.2.1.tgz
-python3 apps/hiddenword/lists/build.py package/ apps/hiddenword/lists/
+python3 lists/build.py package/ lists/
 ```
 
 The word of the day is `daily(day)` in `src/words.rs`: the list of 5-letter hidden words is
@@ -73,26 +73,26 @@ every guess. A missing or unreadable file is a fresh start; a round in it that c
 
 From the simulator (`HIDDENWORD_DEMO=<scene>`, scripts in `sim/`).
 
-![home](../../docs/screenshots/hiddenword-home.png)
-![home-played](../../docs/screenshots/hiddenword-home-played.png)
-![play](../../docs/screenshots/hiddenword-play.png)
-![typing](../../docs/screenshots/hiddenword-typing.png)
-![unknown](../../docs/screenshots/hiddenword-unknown.png)
-![hard](../../docs/screenshots/hiddenword-hard.png)
-![six](../../docs/screenshots/hiddenword-six.png)
-![won](../../docs/screenshots/hiddenword-won.png)
-![meaning](../../docs/screenshots/hiddenword-meaning.png)
-![lost](../../docs/screenshots/hiddenword-lost.png)
-![stats](../../docs/screenshots/hiddenword-stats.png)
-![stats-empty](../../docs/screenshots/hiddenword-stats-empty.png)
-![help](../../docs/screenshots/hiddenword-help.png)
-![noclock](../../docs/screenshots/hiddenword-noclock.png)
+![home](docs/screenshots/hiddenword-home.png)
+![home-played](docs/screenshots/hiddenword-home-played.png)
+![play](docs/screenshots/hiddenword-play.png)
+![typing](docs/screenshots/hiddenword-typing.png)
+![unknown](docs/screenshots/hiddenword-unknown.png)
+![hard](docs/screenshots/hiddenword-hard.png)
+![six](docs/screenshots/hiddenword-six.png)
+![won](docs/screenshots/hiddenword-won.png)
+![meaning](docs/screenshots/hiddenword-meaning.png)
+![lost](docs/screenshots/hiddenword-lost.png)
+![stats](docs/screenshots/hiddenword-stats.png)
+![stats-empty](docs/screenshots/hiddenword-stats-empty.png)
+![help](docs/screenshots/hiddenword-help.png)
+![noclock](docs/screenshots/hiddenword-noclock.png)
 
 Regenerate one:
 
 ```
 ROSIE_PLATFORM=sim ROSIE_APP_DATA=$(mktemp -d) ROSIE_SIM_ROOT=$(mktemp -d) ROSIE_BOOKS=$(mktemp -d) \
-  HIDDENWORD_DEMO=play ROSIE_SIM_SCRIPT=apps/hiddenword/sim/play.txt ROSIE_SIM_OUT=out.png \
+  HIDDENWORD_DEMO=play ROSIE_SIM_SCRIPT=sim/play.txt ROSIE_SIM_OUT=out.png \
   cargo run -p rosie-hiddenword
 ```
 
@@ -119,3 +119,10 @@ tests in StarDict's format, not from an installed WordNet or GCIDE.
 (what is saved, statistics), `define` (meanings from installed dictionaries), `ui` (state and
 messages; `views` the screens; `widgets` the board, the letters and the bars drawn by hand;
 `demo` scenes).
+
+## Releases
+
+A push to `main` with a new version in `app.toml` (and the same in `Cargo.toml`) is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.

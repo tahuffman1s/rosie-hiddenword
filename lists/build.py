@@ -3,7 +3,7 @@
 wordlist-english 1.2.1 (JSON files, one per dialect and frequency class).
 
     npm pack wordlist-english@1.2.1 && tar -xzf wordlist-english-1.2.1.tgz
-    python3 apps/hiddenword/lists/build.py package/ apps/hiddenword/lists/
+    python3 lists/build.py package/ lists/
 
 answers-N.txt: words to find. Dialect-neutral words of the frequency classes 10 to 35 (so
 neither "color" nor "colour"), without plain inflections of a shorter word (plurals and verb
