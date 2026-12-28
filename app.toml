@@ -1,6 +1,6 @@
 id          = "eros.hiddenword"
 name        = "Hidden Word"
-version     = "0.1.4"
+version     = "0.1.5"
 exec        = "bin/hiddenword"
 icon        = "icon.svg"
 min_rosie   = "0.1.0"
